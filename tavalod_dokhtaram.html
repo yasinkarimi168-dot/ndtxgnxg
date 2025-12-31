@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دخترم</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>❤️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#f0f7fb;font-family:'Vazirmatn',sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
+.app{width:360px;height:640px;border-radius:26px;overflow:hidden;position:relative;background:radial-gradient(circle at top,#ffffff,#dfeef7 70%);}
+.ground{position:absolute;bottom:0;width:100%;height:120px;background:#fbeed7;}
+.fall{position:absolute;top:-30px;animation:fall linear infinite;opacity:.9;}
+@keyframes fall{to{transform:translateY(720px) rotate(360deg)}}
+.cabin{position:absolute;bottom:160px;left:50%;transform:translateX(-50%);width:140px;height:90px;background:#6b4a2f;border-radius:6px;}
+.cabin:before{content:'';position:absolute;top:-40px;left:-10px;width:160px;height:40px;background:#4a2f1a;clip-path:polygon(50% 0,100% 100%,0 100%);}
+.window{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);width:32px;height:32px;background:#ffdd88;box-shadow:0 0 25px #ffcc66;animation:flicker 1.6s infinite;}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:.6}}
+.fire{position:absolute;bottom:140px;left:50%;transform:translateX(-50%);font-size:26px;filter:drop-shadow(0 0 14px orange);animation:fire 1s infinite;}
+@keyframes fire{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.2)}}
+.scene{position:absolute;bottom:40px;width:100%;height:180px;}
+.snowman{position:absolute;bottom:0;width:70px;height:120px;transition:transform 3s ease;}
+.part{background:#fff;border-radius:50%;}
+.head{width:45px;height:45px;margin:0 auto;}
+.body{width:60px;height:60px;margin:5px auto;}
+.legs{width:70px;height:35px;margin:0 auto;}
+.left{left:20px;}
+.right{right:20px;}
+.flower{position:absolute;right:-18px;top:55px;font-size:22px;}
+.scene.hug .left{transform:translateX(150px) translateY(-5px);}
+.scene.hug .right{transform:translateX(-150px) translateY(-5px);}
+.heart{position:absolute;left:50%;bottom:215px;transform:translateX(-50%) scale(0);font-size:85px;cursor:pointer;transition:2s;animation:pulse 2s infinite;}
+.show{transform:translateX(-50%) scale(1.3);}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1.25)}50%{transform:translateX(-50%) scale(1.35)}}
+.overlay{position:absolute;inset:0;background:rgba(255,255,255,.95);display:none;justify-content:center;align-items:center;text-align:center;padding:20px;}
+.card{background:#fff;color:#b0004f;border-radius:24px;padding:28px;animation:pop .6s;}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.count{font-size:28px;margin-top:15px;}
+.final{display:none;font-family:'Pacifico',cursive;font-size:22px;color:#b0004f;}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="cabin"><div class="window"></div></div>
+<div class="fire">🔥</div>
+<div class="ground"></div>
+<div class="scene" id="scene">
+  <div class="snowman left">
+    <div class="head part"></div>
+    <div class="body part"></div>
+    <div class="legs part"></div>
+    <div class="flower">🤍🌹</div>
+  </div>
+  <div class="snowman right">
+    <div class="head part"></div>
+    <div class="body part"></div>
+    <div class="legs part"></div>
+  </div>
+</div>
+<div class="heart" id="heart">🤍</div>
+<div class="overlay" id="overlay">
+  <div class="card" id="card">
+    <div style="font-family:Pacifico;font-size:18px;line-height:1.4">
+      دخترم 51 روز تا تولدت مونده<br>
+      هر بار سوپرایزت کردن داره سخت تر میشه دخترم<br>
+      ولی منمم شیوه هامو تغییر میدمم<br>
+      دخترم خیلی خیلی دوست دارم<br>
+      قراره سال ها این شکلی سوپرایز بشی عشقم<br>
+      خیلی خیلی دوست دارم عشق من ❤️
+    </div>
+    <div class="count" id="count">51</div>
+  </div>
+  <div class="final" id="final">
+    <div style="font-size:50px">🤍❤️</div>
+    <div>تولدت مبارک دخترممم عاشقتممم</div>
+  </div>
+</div>
+</div>
+<script>
+const scene=document.getElementById("scene");
+const heart=document.getElementById("heart");
+const overlay=document.getElementById("overlay");
+const card=document.getElementById("card");
+const count=document.getElementById("count");
+const final=document.getElementById("final");
+setTimeout(()=>scene.classList.add("hug"),2200);
+setTimeout(()=>heart.classList.add("show"),5400);
+let n=51;
+heart.onclick=()=>{
+  overlay.style.display="flex";
+  const t=setInterval(()=>{
+    n--;
+    count.innerHTML=n;
+    if(n<=1){clearInterval(t);card.style.display="none";final.style.display="block";}
+    const h1=document.createElement("div");
+    h1.className="fall"; h1.innerHTML="🤍";
+    h1.style.left=(Math.random()*360)+"px"; h1.style.fontSize="18px";
+    document.querySelector(".app").appendChild(h1);
+    setTimeout(()=>h1.remove(),4000);
+    const h2=document.createElement("div");
+    h2.className="fall"; h2.innerHTML="❤️";
+    h2.style.left=(Math.random()*360)+"px"; h2.style.fontSize="18px";
+    document.querySelector(".app").appendChild(h2);
+    setTimeout(()=>h2.remove(),4000);
+  },1000);
+};
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="fall";
+  h.innerHTML=Math.random()>.5?"🤍":"❤️";
+  h.style.left=Math.random()*360+"px";
+  h.style.fontSize=(14+Math.random()*16)+"px";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  document.querySelector(".app").appendChild(h);
+  setTimeout(()=>h.remove(),9000);
+},170);
+</script>
+</body>
+</html>
